@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="org.pdflite.controller.SearchDialogController"
+      minWidth="600" minHeight="500"
+      stylesheets="@styles.css"
+      styleClass="search-dialog">
+
+    <!-- Custom Title Bar -->
+    <HBox fx:id="titleBar" styleClass="custom-title-bar"/>
+
+    <BorderPane VBox.vgrow="ALWAYS">
+        <!-- Top: Search controls -->
+        <top>
+        <VBox spacing="10" styleClass="dialog-header">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+
+            <!-- Search field and button -->
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Search:" styleClass="dialog-label-strong"/>
+                <TextField fx:id="searchField"
+                           promptText="Enter keyword to search..."
+                           HBox.hgrow="ALWAYS"/>
+                <ProgressIndicator fx:id="progressIndicator"
+                                   maxWidth="20" maxHeight="20"
+                                   visible="false" managed="false"/>
+                <Button fx:id="searchButton"
+                        text="Search"
+                        onAction="#handleSearch"
+                        styleClass="primary-button"/>
+                <Button fx:id="cancelButton"
+                        text="Cancel"
+                        onAction="#handleCancel"/>
+            </HBox>
+
+            <!-- Search options -->
+            <HBox spacing="20">
+                <CheckBox fx:id="caseSensitiveCheckbox" text="Case Sensitive"/>
+                <CheckBox fx:id="wholeWordCheckbox" text="Whole Word"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- Center: Results list -->
+    <center>
+        <VBox spacing="5">
+            <BorderPane.margin>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </BorderPane.margin>
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Results:" styleClass="dialog-label-strong"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="prevResultButton"
+                        text="◀ Previous"
+                        onAction="#handlePreviousResult"
+                        disable="true"/>
+                <Button fx:id="nextResultButton"
+                        text="Next ▶"
+                        onAction="#handleNextResult"
+                        disable="true"/>
+            </HBox>
+
+            <ListView fx:id="resultsListView" VBox.vgrow="ALWAYS"/>
+        </VBox>
+    </center>
+
+    <!-- Bottom: Status and close button -->
+    <bottom>
+        <HBox spacing="10" alignment="CENTER_LEFT"
+              styleClass="dialog-footer">
+            <padding>
+                <Insets top="5" right="10" bottom="5" left="10"/>
+            </padding>
+
+            <Label fx:id="statusLabel" text="Ready" styleClass="dialog-label-muted" HBox.hgrow="ALWAYS"/>
+            <Button fx:id="closeButton" text="Close" onAction="#handleClose"/>
+        </HBox>
+    </bottom>
+    </BorderPane>
+</VBox>
